@@ -1,0 +1,46 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "ignf/geocaptcha-bundle",
+    "type": "library",
+    "keywords": [
+        "captcha",
+        "geodata",
+        "geocaptcha"
+    ],
+    "homepage": "https://github.com/IGNF/GeocaptchaBundle",
+    "autoload": {
+        "psr-4": {
+            "Ignf\\GeocaptchaBundle\\": "src/"
+        }
+    },
+    "minimum-stability": "stable",
+    "require": {
+        "php": "^7.4||^8.2",
+        "symfony/config": "^6.4 || ^7.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0",
+        "symfony/form": "^6.4 || ^7.0",
+        "symfony/http-kernel": "^6.4 || ^7.0",
+        "symfony/validator": "^6.4 || ^7.0"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.57",
+        "phpmd/phpmd": "^2.15",
+        "phpstan/phpstan": "^1.11",
+        "vincentlanglet/twig-cs-fixer": "^2.10"
+    },
+    "scripts": {
+        "check-rules": [
+            "vendor/bin/phpmd src text ./phpmd.xml",
+            "vendor/bin/phpstan analyse -c phpstan.neon",
+            "vendor/bin/twig-cs-fixer lint src/GeocaptchaBundle/Resources/views/"
+        ],
+        "check-todolist": "grep -rn \"TODO\" ./src",
+        "fix-style": [
+            "vendor/bin/php-cs-fixer fix src",
+            "vendor/bin/twig-cs-fixer lint --fix src/GeocaptchaBundle/Resources/views/"
+        ]
+    }
+}

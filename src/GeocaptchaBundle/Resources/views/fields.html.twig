@@ -1,0 +1,25 @@
+{% block geocaptcha_submit_widget %}
+    {# TODO : injecter le js du captcha ici #}
+    <script src="" async defer></script>
+    <script>
+        function {{ id }}GeocaptchaSubmit(token){
+            const el = document.getElementById('{{ id }}')
+            document.getElementById('...').submit()
+
+            while (el.parentElement !== null) {
+                if (el.tagName === "FORM"){
+                    el.submit()
+                    break;
+                }
+                el = el.parentElement;
+            }
+        }
+    </script>
+
+    {% set label = button %}
+    {# TODO : ici les attributs du bouton submit comme spécifié par geocaptcha #}
+    {% set attr = attr|merge({class: (attr.class|default('')) ~ ' <CLASS_SPECIFIQUE_GEOCAPTCHA_SI_JAMAIS>', 'data-key-api': apiKey, 'data-callback': id ~ 'GeocaptchaSubmit'}) %}
+    {% block submit_widget %}
+
+    {% endblock %}
+{% endblock %}

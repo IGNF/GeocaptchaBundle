@@ -1,0 +1,12 @@
+services:
+    geocaptcha.type:
+        class: Ignf\GeocaptchaBundle\Type\GeocaptchaSubmitType
+        tags: ["form.type"]
+        arguments:
+            $appId: "%geocaptcha.appId%"
+            $apiKey: "%geocaptcha.apiKey%"
+
+    geocaptcha.validator:
+        class: Ignf\GeocaptchaBundle\Constraints\GeocaptchaValidator
+        tags: ["validator.constraint_validator"]
+        autowire: true
