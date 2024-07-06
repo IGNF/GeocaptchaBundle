@@ -10,6 +10,7 @@ class GeocaptchaCompilerPass implements CompilerPassInterface
     public function process(ContainerBuilder $container)
     {
         if ($container->hasParameter('twig.form.resources')) {
+            /** @var array<string> $resources */
             $resources = $container->getParameter('twig.form.resources') ?: [];
             array_unshift($resources, '@Geocaptcha/fields.html.twig');
             $container->setParameter('twig.form.resources', $resources);
