@@ -26,6 +26,13 @@ geocaptcha:
     apiKey: "%env(resolve:GEOCAPTCHA_API_KEY)%"
 ```
 
+-   .env.local
+
+```ini
+GEOCAPTCHA_APP_ID=changeme
+GEOCAPTCHA_API_KEY=changeme
+```
+
 ## Fonctionnalités
 
 | description                                                                                                     | statut      |
