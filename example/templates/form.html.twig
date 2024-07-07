@@ -1,5 +1,9 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    Bonjour !
+    <h1>Exemple d'utilisation du bundle Geocaptcha</h1>
+
+    <p>Voici un formulaire de connexion</p>
+
+    {{ form(form, { method: 'GET' }) }}
 {% endblock %}
