@@ -24,6 +24,7 @@ return [
 geocaptcha:
     appId: "%env(resolve:GEOCAPTCHA_APP_ID)%"
     apiKey: "%env(resolve:GEOCAPTCHA_API_KEY)%"
+    apiBaseUrl: "%env(resolve:GEOCAPTCHA_API_BASE_URL)%"
 ```
 
 -   .env.local
@@ -31,7 +32,7 @@ geocaptcha:
 ```ini
 GEOCAPTCHA_APP_ID=changeme
 GEOCAPTCHA_API_KEY=changeme
-GEOCAPTCHA_API_URL=changeme
+GEOCAPTCHA_API_BASE_URL=changeme
 ```
 
 ## Fonctionnalités

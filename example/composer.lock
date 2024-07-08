@@ -4,15 +4,21 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b1db42a19b499af42925f2325fe8b148",
+    "content-hash": "f61bf13d4203ae584c233d4a2f41178c",
     "packages": [
         {
             "name": "ignf/geocaptcha-bundle",
-            "version": "dev-main",
+            "version": "dev-feat/integrate-js-lib",
             "source": {
                 "type": "git",
-                "url": "../",
-                "reference": "c3e7a83c280cb421acde2a04c904e905375d807f"
+                "url": "git@github.com:IGNF/GeocaptchaBundle.git",
+                "reference": "d8d8a07f27adf5a2472cbdb27f32b2473128270a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/IGNF/GeocaptchaBundle/zipball/d8d8a07f27adf5a2472cbdb27f32b2473128270a",
+                "reference": "d8d8a07f27adf5a2472cbdb27f32b2473128270a",
+                "shasum": ""
             },
             "require": {
                 "php": "^7.4||^8.2",
@@ -28,7 +34,6 @@
                 "phpstan/phpstan": "^1.11",
                 "vincentlanglet/twig-cs-fixer": "^2.10"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -39,14 +44,14 @@
                 "check-rules": [
                     "vendor/bin/phpmd src text ./phpmd.xml",
                     "vendor/bin/phpstan analyse -c phpstan.neon",
-                    "vendor/bin/twig-cs-fixer lint src/GeocaptchaBundle/Resources/views/"
+                    "vendor/bin/twig-cs-fixer lint src/Resources/views/"
                 ],
                 "check-todolist": [
                     "grep -rn \"TODO\" ./src"
                 ],
                 "fix-style": [
                     "vendor/bin/php-cs-fixer fix src",
-                    "vendor/bin/twig-cs-fixer lint --fix src/GeocaptchaBundle/Resources/views/"
+                    "vendor/bin/twig-cs-fixer lint --fix src/Resources/views/"
                 ]
             },
             "homepage": "https://github.com/IGNF/GeocaptchaBundle",
@@ -55,7 +60,11 @@
                 "geocaptcha",
                 "geodata"
             ],
-            "time": "2024-07-07T13:47:06+00:00"
+            "support": {
+                "source": "https://github.com/IGNF/GeocaptchaBundle/tree/feat/integrate-js-lib",
+                "issues": "https://github.com/IGNF/GeocaptchaBundle/issues"
+            },
+            "time": "2024-07-08T17:12:16+00:00"
         },
         {
             "name": "psr/cache",

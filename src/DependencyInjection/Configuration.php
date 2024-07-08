@@ -19,6 +19,7 @@ class Configuration implements ConfigurationInterface
             ->children()
             ->scalarNode('appId')->isRequired()->cannotBeEmpty()->end()
             ->scalarNode('apiKey')->isRequired()->cannotBeEmpty()->end()
+            ->scalarNode('apiBaseUrl')->isRequired()->cannotBeEmpty()->end()
             ->end()
         ;
 

@@ -1,6 +1,6 @@
 {% block geocaptcha_submit_widget %}
     {# TODO : injecter le js du captcha ici #}
-    <script src="" async defer></script>
+    <script src="{{ apiBaseUrl }}/lib.js"></script>
     <script>
         function {{ id }}GeocaptchaSubmit(token){
             const el = document.getElementById('{{ id }}')
