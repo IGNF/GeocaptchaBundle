@@ -32,12 +32,12 @@
         "check-rules": [
             "vendor/bin/phpmd src text ./phpmd.xml",
             "vendor/bin/phpstan analyse -c phpstan.neon",
-            "vendor/bin/twig-cs-fixer lint src/GeocaptchaBundle/Resources/views/"
+            "vendor/bin/twig-cs-fixer lint src/Resources/views/"
         ],
         "check-todolist": "grep -rn \"TODO\" ./src",
         "fix-style": [
             "vendor/bin/php-cs-fixer fix src",
-            "vendor/bin/twig-cs-fixer lint --fix src/GeocaptchaBundle/Resources/views/"
+            "vendor/bin/twig-cs-fixer lint --fix src/Resources/views/"
         ]
     },
     "config": {
