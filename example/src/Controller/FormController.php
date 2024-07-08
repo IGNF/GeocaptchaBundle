@@ -6,6 +6,7 @@ use Ignf\GeocaptchaBundle\Type\GeocaptchaSubmitType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -13,7 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class FormController extends AbstractController
 {
     #[Route('', name: 'form')]
-    public function action(): Response
+    public function action(Request $request): Response
     {
         $form = $this->createFormBuilder(null)
             ->add('username', TextType::class, [
@@ -25,10 +26,18 @@ class FormController extends AbstractController
             ->add('submit', GeocaptchaSubmitType::class, [
                 'label' => 'Se connecter',
             ])
+            ->getForm()
         ;
 
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $formData = $form->getData();
+            dd($formData);
+        }
+
         return $this->render('form.html.twig', [
-            'form' => $form->getForm(),
+            'form' => $form,
         ]);
     }
 }

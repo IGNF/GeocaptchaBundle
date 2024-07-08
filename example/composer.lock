@@ -4,21 +4,15 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "50b00aeb8c3e1bac72e03b08542dee4e",
+    "content-hash": "b1db42a19b499af42925f2325fe8b148",
     "packages": [
         {
             "name": "ignf/geocaptcha-bundle",
             "version": "dev-main",
             "source": {
                 "type": "git",
-                "url": "git@github.com:IGNF/GeocaptchaBundle.git",
-                "reference": "663eb2f881af24abb48c9451d597fc37dc6cf117"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/IGNF/GeocaptchaBundle/zipball/663eb2f881af24abb48c9451d597fc37dc6cf117",
-                "reference": "663eb2f881af24abb48c9451d597fc37dc6cf117",
-                "shasum": ""
+                "url": "../",
+                "reference": "c3e7a83c280cb421acde2a04c904e905375d807f"
             },
             "require": {
                 "php": "^7.4||^8.2",
@@ -61,11 +55,7 @@
                 "geocaptcha",
                 "geodata"
             ],
-            "support": {
-                "source": "https://github.com/IGNF/GeocaptchaBundle/tree/main",
-                "issues": "https://github.com/IGNF/GeocaptchaBundle/issues"
-            },
-            "time": "2024-07-06T22:07:12+00:00"
+            "time": "2024-07-07T13:47:06+00:00"
         },
         {
             "name": "psr/cache",
