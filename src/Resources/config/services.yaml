@@ -5,6 +5,7 @@ services:
         arguments:
             $appId: "%geocaptcha.appId%"
             $apiKey: "%geocaptcha.apiKey%"
+            $apiBaseUrl: "%geocaptcha.apiBaseUrl%"
 
     geocaptcha.validator:
         class: Ignf\GeocaptchaBundle\Constraints\GeocaptchaValidator

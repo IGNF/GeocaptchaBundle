@@ -1,3 +1,4 @@
 geocaptcha:
     appId: "%env(resolve:GEOCAPTCHA_APP_ID)%"
     apiKey: "%env(resolve:GEOCAPTCHA_API_KEY)%"
+    apiBaseUrl: "%env(resolve:GEOCAPTCHA_API_BASE_URL)%"

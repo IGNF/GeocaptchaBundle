@@ -13,7 +13,8 @@ class GeocaptchaSubmitType extends AbstractType
 {
     public function __construct(
         private string $appId,
-        private string $apiKey
+        private string $apiKey,
+        private string $apiBaseUrl,
     ) {
     }
 
@@ -38,6 +39,7 @@ class GeocaptchaSubmitType extends AbstractType
         $view->vars['label'] = false;
         $view->vars['appId'] = $this->appId;
         $view->vars['apiKey'] = $this->apiKey;
+        $view->vars['apiBaseUrl'] = $this->apiBaseUrl;
         $view->vars['button'] = $options['label'];
     }
 

@@ -6,7 +6,7 @@
         "php": ">=8.2",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "ignf/geocaptcha-bundle": "dev-main",
+        "ignf/geocaptcha-bundle": "dev-feat/integrate-js-lib",
         "symfony/apache-pack": "^1.0",
         "symfony/console": "7.1.*",
         "symfony/dotenv": "7.1.*",

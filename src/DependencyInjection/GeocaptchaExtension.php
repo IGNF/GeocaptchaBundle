@@ -18,5 +18,6 @@ class GeocaptchaExtension extends Extension
         $config = $this->processConfiguration($configuration, $configs);
         $container->setParameter('geocaptcha.appId', $config['appId']);
         $container->setParameter('geocaptcha.apiKey', $config['apiKey']);
+        $container->setParameter('geocaptcha.apiBaseUrl', $config['apiBaseUrl']);
     }
 }
