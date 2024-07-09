@@ -11,3 +11,10 @@ services:
         class: Ignf\GeocaptchaBundle\Constraints\GeocaptchaValidator
         tags: ["validator.constraint_validator"]
         autowire: true
+
+    geocaptcha.api_service:
+        class: Ignf\GeocaptchaBundle\Services\GeocaptchaApiService
+        public: true
+        autowire: true
+
+    Ignf\GeocaptchaBundle\Services\GeocaptchaApiService: "@geocaptcha.api_service"

@@ -2,6 +2,7 @@
 
 namespace Ignf\GeocaptchaBundle\Constraints;
 
+use Ignf\GeocaptchaBundle\Services\GeocaptchaApiService;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
@@ -10,6 +11,7 @@ class GeocaptchaValidator extends ConstraintValidator
 {
     public function __construct(
         private RequestStack $requestStack,
+        private GeocaptchaApiService $geocaptchaApiService
     ) {
     }
 
@@ -21,17 +23,21 @@ class GeocaptchaValidator extends ConstraintValidator
     {
         dump($this->requestStack->getCurrentRequest()->request->all());
 
-        $geocaptchaToken = $this->requestStack->getCurrentRequest()->request->get('geocaptchaToken');
+        $geocaptchaToken = $this->requestStack->getCurrentRequest()->request->get('geocaptchaToken'); // le challengeId
         if (empty($geocaptchaToken)) {
             $this->addViolation($constraint);
 
             return;
         }
 
-        // TODO : requête validation à l'Geocaptcha APi ici
+        // requête validation à l'Geocaptcha API
+        $response = $this->geocaptchaApiService->validation($geocaptchaToken);
 
-        // si échec, ajouter la violation
-        // $this->addViolation($constraint);
+        if (!isset($response['result']) || true !== $response['result']) {
+            $this->addViolation($constraint);
+
+            return;
+        }
     }
 
     private function addViolation(Constraint $constraint): void

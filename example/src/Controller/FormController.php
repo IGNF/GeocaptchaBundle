@@ -13,8 +13,8 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('', name: 'example_')]
 class FormController extends AbstractController
 {
-    #[Route('', name: 'form')]
-    public function form(Request $request): Response
+    #[Route('', name: 'login')]
+    public function login(Request $request): Response
     {
         $form = $this->createFormBuilder(null)
             ->add('username', TextType::class, [
@@ -31,13 +31,24 @@ class FormController extends AbstractController
 
         $form->handleRequest($request);
 
+        $session = $request->getSession();
+
         if ($form->isSubmitted() && $form->isValid()) {
-            $formData = $form->getData();
-            dump($formData);
+            $session->set('logged_in', true);
         }
 
         return $this->render('form.html.twig', [
             'form' => $form,
+            'logged_in' => $session->get('logged_in', false),
         ]);
+    }
+
+    #[Route('/logout', name: 'logout')]
+    public function logout(Request $request): Response
+    {
+        $session = $request->getSession();
+        $session->remove('logged_in');
+
+        return $this->redirectToRoute('example_login');
     }
 }
