@@ -6,7 +6,7 @@ Voici un [exemple](./example/) d'utilisation du bundle.
 
 ## Installation
 
--   ajouter dans le dépôt git comme `repository` dans le fichier `composer.json` (nécessaire tant que le bundle n'est pas publié sur packagist.org)
+-   ajouter le dépôt git comme `repository` dans le fichier `composer.json` (nécessaire tant que le bundle n'est pas publié sur packagist.org)
 
 ```json
 "repositories": [
@@ -25,7 +25,7 @@ composer require ignf/geocaptcha-bundle:dev-main
 
 ## Configuration
 
--   config/bundles.php
+-   config/bundles.php (nécessaire tant qu'une recipe symfony flex n'est pas disponible)
 
 ```php
 return [
@@ -33,7 +33,7 @@ return [
 ];
 ```
 
--   config/packages/geocaptcha.yaml
+-   config/packages/geocaptcha.yaml (nécessaire tant qu'une recipe symfony flex n'est pas disponible)
 
 ```yaml
 geocaptcha:
