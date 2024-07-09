@@ -3,8 +3,7 @@
     <script src="{{ apiBaseUrl }}/lib.js"></script>
     <script>
         function {{ id }}GeocaptchaSubmit(token){
-            const el = document.getElementById('{{ id }}')
-            document.getElementById('...').submit()
+            let el = document.getElementById('{{ id }}')
 
             while (el.parentElement !== null) {
                 if (el.tagName === "FORM"){
@@ -18,7 +17,7 @@
 
     {% set label = button %}
     {# TODO : ici les attributs du bouton submit comme spécifié par geocaptcha #}
-    {% set attr = attr|merge({class: (attr.class|default('')) ~ ' <CLASS_SPECIFIQUE_GEOCAPTCHA_SI_JAMAIS>', 'data-key-api': apiKey, 'data-callback': id ~ 'GeocaptchaSubmit'}) %}
+    {% set attr = attr|merge({ class: attr.class|default(''), 'data-geocaptcha': id ~ 'GeocaptchaSubmit' }) %}
     {% block submit_widget %}
 
     {% endblock %}

@@ -14,7 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class FormController extends AbstractController
 {
     #[Route('', name: 'form')]
-    public function action(Request $request): Response
+    public function form(Request $request): Response
     {
         $form = $this->createFormBuilder(null)
             ->add('username', TextType::class, [
@@ -33,7 +33,7 @@ class FormController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $formData = $form->getData();
-            dd($formData);
+            dump($formData);
         }
 
         return $this->render('form.html.twig', [
