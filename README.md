@@ -4,8 +4,21 @@ Bundle permettant d'intégrer Geocaptcha dans un projet Symfony.
 
 ## Installation
 
+-   ajouter dans le dépôt git comme `repository` dans le fichier `composer.json` (nécessaire tant que le bundle n'est pas publié sur packagist.org)
+
+```json
+"repositories": [
+    {
+        "type": "vcs",
+        "url": "https://github.com/IGNF/GeocaptchaBundle.git"
+    }
+]
+```
+
+-   installer le bundle avec composer
+
 ```sh
-composer require ...............
+composer require ignf/geocaptcha-bundle:dev-main
 ```
 
 ## Configuration
@@ -37,9 +50,9 @@ GEOCAPTCHA_API_BASE_URL=changeme
 
 ## Fonctionnalités
 
-| description                                                                                                     | statut      |
-| --------------------------------------------------------------------------------------------------------------- | ----------- |
-| un FormType qui intégre le Geocaptcha dans un formulaire symfony                                                | en cours ⌛ |
-| config d'injection de dépendance du bundle                                                                      | en cours ⌛ |
-| création d'une recipe symfony/flex pour la config automatique à l'installation du bundle dans un projet symfony | à faire     |
-| publication du bundle sur packagist                                                                             | à faire     |
+| description                                                                                                     | statut  |
+| --------------------------------------------------------------------------------------------------------------- | ------- |
+| un FormType qui intégre le Geocaptcha dans un formulaire symfony                                                | fait    |
+| config d'injection de dépendance du bundle                                                                      | fait    |
+| publication du bundle sur packagist                                                                             | à faire |
+| création d'une recipe symfony/flex pour la config automatique à l'installation du bundle dans un projet symfony | à faire |

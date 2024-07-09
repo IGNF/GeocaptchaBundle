@@ -17,7 +17,6 @@ class GeocaptchaApiService
         HttpClientInterface $httpClient,
         ParameterBagInterface $parameters,
     ) {
-        
         $this->appId = $parameters->get('geocaptcha.appId');
         $this->apiKey = $parameters->get('geocaptcha.apiKey');
 

@@ -17,7 +17,7 @@
 
     {% set label = button %}
     {# TODO : ici les attributs du bouton submit comme spécifié par geocaptcha #}
-    {% set attr = attr|merge({ class: attr.class|default(''), 'data-geocaptcha': id ~ 'GeocaptchaSubmit' }) %}
+    {% set attr = attr|merge({class: attr.class|default(''), 'data-geocaptcha': id ~ 'GeocaptchaSubmit'}) %}
     {% block submit_widget %}
 
     {% endblock %}

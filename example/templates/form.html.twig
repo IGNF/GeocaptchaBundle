@@ -6,7 +6,7 @@
     {% if logged_in is defined and logged_in == true %}
         <p>Vous êtes connecté</p>
 
-        <a role="button" href="{{ path('example_logout') }}">Se déconnecter</a>
+        <a role="button" class="contrast" href="{{ path('example_logout') }}">Se déconnecter</a>
     {% else %}
         <p>Voici un formulaire de connexion</p>
 
