@@ -9,7 +9,7 @@ use Symfony\Component\Validator\ConstraintValidator;
 class GeocaptchaValidator extends ConstraintValidator
 {
     public function __construct(
-        private RequestStack $requestStack
+        private RequestStack $requestStack,
     ) {
     }
 
@@ -19,8 +19,10 @@ class GeocaptchaValidator extends ConstraintValidator
      */
     public function validate(mixed $value, Constraint $constraint)
     {
-        $captchaResponse = $this->requestStack->getCurrentRequest()->request->get('<RECUP_PARAM_ICI>');
-        if (empty($captchaResponse)) {
+        dump($this->requestStack->getCurrentRequest()->request->all());
+
+        $geocaptchaToken = $this->requestStack->getCurrentRequest()->request->get('geocaptchaToken');
+        if (empty($geocaptchaToken)) {
             $this->addViolation($constraint);
 
             return;
@@ -29,7 +31,7 @@ class GeocaptchaValidator extends ConstraintValidator
         // TODO : requête validation à l'Geocaptcha APi ici
 
         // si échec, ajouter la violation
-        $this->addViolation($constraint);
+        // $this->addViolation($constraint);
     }
 
     private function addViolation(Constraint $constraint): void
