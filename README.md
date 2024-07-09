@@ -2,6 +2,8 @@
 
 Bundle permettant d'intégrer Geocaptcha dans un projet Symfony.
 
+Voici un [exemple](./example/) d'utilisation du bundle.
+
 ## Installation
 
 -   ajouter dans le dépôt git comme `repository` dans le fichier `composer.json` (nécessaire tant que le bundle n'est pas publié sur packagist.org)
