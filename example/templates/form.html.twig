@@ -3,7 +3,13 @@
 {% block body %}
     <h1>Exemple d'utilisation du bundle Geocaptcha</h1>
 
-    <p>Voici un formulaire de connexion</p>
+    {% if logged_in is defined and logged_in == true %}
+        <p>Vous êtes connecté</p>
 
-    {{ form(form) }}
+        <a role="button" href="{{ path('example_logout') }}">Se déconnecter</a>
+    {% else %}
+        <p>Voici un formulaire de connexion</p>
+
+        {{ form(form) }}
+    {% endif %}
 {% endblock %}
