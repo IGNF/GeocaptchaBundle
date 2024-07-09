@@ -19,9 +19,13 @@ class FormController extends AbstractController
         $form = $this->createFormBuilder(null)
             ->add('username', TextType::class, [
                 'label' => 'Pseudo',
+                'data' => 'Batman94',
             ])
             ->add('password', PasswordType::class, [
                 'label' => 'Mot de passe',
+                'attr' => [
+                    'placeholder' => 'Êtes-vous Batman ?',
+                ],
             ])
             ->add('submit', GeocaptchaSubmitType::class, [
                 'label' => 'Se connecter',

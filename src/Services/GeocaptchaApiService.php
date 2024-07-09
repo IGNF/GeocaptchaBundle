@@ -15,8 +15,9 @@ class GeocaptchaApiService
 
     public function __construct(
         HttpClientInterface $httpClient,
-        protected ParameterBagInterface $parameters,
+        ParameterBagInterface $parameters,
     ) {
+        
         $this->appId = $parameters->get('geocaptcha.appId');
         $this->apiKey = $parameters->get('geocaptcha.apiKey');
 
@@ -28,6 +29,9 @@ class GeocaptchaApiService
         ]);
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function validation(string $challengeId): array
     {
         $response = $this->request('GET', "challenge/{$challengeId}/validation");
@@ -35,18 +39,26 @@ class GeocaptchaApiService
         return $response->toArray(false);
     }
 
+    /**
+     * @param array<mixed> $headers
+     *
+     * @return array<mixed>
+     */
     private function prepareOptions(array $headers = []): array
     {
         $options = [];
 
-        $options['headers'] = [
-            'x-api-key' => $this->apiKey,
-            'x-app-id' => $this->appId,
-        ];
+        $headers['x-api-key'] = $this->apiKey;
+        $headers['x-app-id'] = $this->appId;
+
+        $options['headers'] = $headers;
 
         return $options;
     }
 
+    /**
+     * @param array<mixed> $headers
+     */
     private function request(string $method, string $url, array $headers = []): ResponseInterface
     {
         $options = $this->prepareOptions($headers);

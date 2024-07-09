@@ -15,6 +15,7 @@ class Configuration implements ConfigurationInterface
     {
         $treeBuilder = new TreeBuilder('geocaptcha');
 
+        /* @phpstan-ignore method.notFound */
         $treeBuilder->getRootNode()
             ->children()
             ->scalarNode('appId')->isRequired()->cannotBeEmpty()->end()

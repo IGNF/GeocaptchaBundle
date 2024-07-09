@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:IGNF/GeocaptchaBundle.git",
-                "reference": "c220cd556d879013277b577c42df696c15da98b0"
+                "reference": "f9566e94d624c5e415e3691e7950084a74337cac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/IGNF/GeocaptchaBundle/zipball/c220cd556d879013277b577c42df696c15da98b0",
-                "reference": "c220cd556d879013277b577c42df696c15da98b0",
+                "url": "https://api.github.com/repos/IGNF/GeocaptchaBundle/zipball/f9566e94d624c5e415e3691e7950084a74337cac",
+                "reference": "f9566e94d624c5e415e3691e7950084a74337cac",
                 "shasum": ""
             },
             "require": {
@@ -65,7 +65,7 @@
                 "source": "https://github.com/IGNF/GeocaptchaBundle/tree/feat/integrate-js-lib",
                 "issues": "https://github.com/IGNF/GeocaptchaBundle/issues"
             },
-            "time": "2024-07-09T10:10:18+00:00"
+            "time": "2024-07-09T11:10:03+00:00"
         },
         {
             "name": "psr/cache",
