@@ -19,7 +19,7 @@ class GeocaptchaValidator extends ConstraintValidator
      * //
      * {@inheritDoc}
      */
-    public function validate(mixed $value, Constraint $constraint)
+    public function validate(mixed $value, Constraint $constraint): void
     {
         $geocaptchaToken = $this->requestStack->getCurrentRequest()->request->getString('geocaptchaToken'); // le challengeId
         if (empty($geocaptchaToken)) {

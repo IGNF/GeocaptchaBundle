@@ -34,7 +34,7 @@ class GeocaptchaSubmitType extends AbstractType
      * //
      * {@inheritDoc}
      */
-    public function buildView(FormView $view, FormInterface $form, array $options)
+    public function buildView(FormView $view, FormInterface $form, array $options): void
     {
         $view->vars['label'] = false;
         $view->vars['appId'] = $this->appId;
@@ -47,7 +47,7 @@ class GeocaptchaSubmitType extends AbstractType
      * //
      * {@inheritDoc}
      */
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'geocaptcha_submit';
     }
