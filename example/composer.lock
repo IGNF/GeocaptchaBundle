@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b2e647539f591778bf183a25d2f54487",
+    "content-hash": "b259849faae89d7572d17151da6586e5",
     "packages": [
         {
             "name": "ignf/geocaptcha-bundle",
-            "version": "dev-main",
+            "version": "dev-build/support_php81",
             "source": {
                 "type": "git",
                 "url": "git@github.com:IGNF/GeocaptchaBundle.git",
-                "reference": "ab83db275acc9c2a07de653615550837ef75b177"
+                "reference": "af59145a1a98db8f42b3d4343649e8a3279a7e31"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/IGNF/GeocaptchaBundle/zipball/ab83db275acc9c2a07de653615550837ef75b177",
-                "reference": "ab83db275acc9c2a07de653615550837ef75b177",
+                "url": "https://api.github.com/repos/IGNF/GeocaptchaBundle/zipball/af59145a1a98db8f42b3d4343649e8a3279a7e31",
+                "reference": "af59145a1a98db8f42b3d4343649e8a3279a7e31",
                 "shasum": ""
             },
             "require": {
@@ -35,7 +35,6 @@
                 "phpstan/phpstan": "^1.11",
                 "vincentlanglet/twig-cs-fixer": "^2.10"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -63,10 +62,10 @@
                 "geodata"
             ],
             "support": {
-                "source": "https://github.com/IGNF/GeocaptchaBundle/tree/main",
+                "source": "https://github.com/IGNF/GeocaptchaBundle/tree/build/support_php81",
                 "issues": "https://github.com/IGNF/GeocaptchaBundle/issues"
             },
-            "time": "2024-07-09T12:55:46+00:00"
+            "time": "2024-07-09T13:22:54+00:00"
         },
         {
             "name": "psr/cache",
