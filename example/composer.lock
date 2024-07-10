@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:IGNF/GeocaptchaBundle.git",
-                "reference": "7058051d39465bbd87bdabc54936198f4692fe0a"
+                "reference": "aae3a20ff6199fc1abd1d182dc0eadc88cfb5d50"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/IGNF/GeocaptchaBundle/zipball/7058051d39465bbd87bdabc54936198f4692fe0a",
-                "reference": "7058051d39465bbd87bdabc54936198f4692fe0a",
+                "url": "https://api.github.com/repos/IGNF/GeocaptchaBundle/zipball/aae3a20ff6199fc1abd1d182dc0eadc88cfb5d50",
+                "reference": "aae3a20ff6199fc1abd1d182dc0eadc88cfb5d50",
                 "shasum": ""
             },
             "require": {
@@ -25,7 +25,7 @@
                 "symfony/config": "^5.4 || ^6.4 || ^7.0",
                 "symfony/dependency-injection": "^5.4 || ^6.4 || ^7.0",
                 "symfony/form": "^5.4 || ^6.4 || ^7.0",
-                "symfony/http-client": "^7.1",
+                "symfony/http-client": "^5.4 || ^6.4 || ^7.0",
                 "symfony/http-kernel": "^5.4 || ^6.4 || ^7.0",
                 "symfony/validator": "^5.4 || ^6.4 || ^7.0"
             },
@@ -66,7 +66,7 @@
                 "source": "https://github.com/IGNF/GeocaptchaBundle/tree/main",
                 "issues": "https://github.com/IGNF/GeocaptchaBundle/issues"
             },
-            "time": "2024-07-10T16:15:23+00:00"
+            "time": "2024-07-10T16:27:26+00:00"
         },
         {
             "name": "psr/cache",
