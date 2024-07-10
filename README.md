@@ -29,6 +29,7 @@ composer require ignf/geocaptcha-bundle:dev-main
 
 ```php
 return [
+    ...
     Ignf\GeocaptchaBundle\GeocaptchaBundle::class => ['all' => true],
 ];
 ```
@@ -48,6 +49,63 @@ geocaptcha:
 GEOCAPTCHA_APP_ID=changeme
 GEOCAPTCHA_API_KEY=changeme
 GEOCAPTCHA_API_BASE_URL=changeme # sans slash à la fin
+```
+
+## Utilisation
+
+-   ajouter le `GeocaptchaSubmitType` à votre formulaire :
+
+```php
+use Ignf\GeocaptchaBundle\Type\GeocaptchaSubmitType;
+
+#[Route('', name: 'example_')]
+class FormController extends AbstractController
+{
+    #[Route('', name: 'login')]
+    public function login(Request $request): Response
+    {
+        $form = $this->createFormBuilder(null)
+            ->add('username', TextType::class, [
+                'label' => 'Pseudo',
+            ])
+            ->add('password', PasswordType::class, [
+                'label' => 'Mot de passe',
+            ])
+            // et d'autres champs
+            ->add('submit', GeocaptchaSubmitType::class, [
+                'label' => 'Se connecter',
+            ])
+            ->getForm()
+        ;
+
+        $form->handleRequest($request);
+
+        $session = $request->getSession();
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $session->set('logged_in', true);
+        }
+
+        return $this->render('form.html.twig', [
+            'form' => $form,
+            'logged_in' => $session->get('logged_in', false),
+        ]);
+    }
+
+
+}
+```
+
+-   le rendu du formulaire dans le twig
+
+```twig
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Exemple d'utilisation du bundle GeoCaptcha</h1>
+
+    {{ form(form) }}
+{% endblock %}
 ```
 
 ## Fonctionnalités
