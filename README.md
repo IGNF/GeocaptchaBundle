@@ -47,7 +47,7 @@ geocaptcha:
 ```ini
 GEOCAPTCHA_APP_ID=changeme
 GEOCAPTCHA_API_KEY=changeme
-GEOCAPTCHA_API_BASE_URL=changeme
+GEOCAPTCHA_API_BASE_URL=changeme # sans slash à la fin
 ```
 
 ## Fonctionnalités
