@@ -8,6 +8,14 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
 
 class GeocaptchaApiService
 {
+    /**
+     * Longueur maximale acceptée pour un identifiant de challenge.
+     *
+     * Borne volontairement large : la forme et la taille du jeton sont définies par
+     * l'API Geocaptcha. Il s'agit seulement de ne pas envoyer un chemin démesuré.
+     */
+    public const CHALLENGE_ID_MAX_LENGTH = 4096;
+
     private HttpClientInterface $apiClient;
 
     private string $appId;
@@ -29,13 +37,46 @@ class GeocaptchaApiService
     }
 
     /**
+     * Demande à l'API si le challenge identifié par $challengeId a été résolu.
+     *
+     * L'identifiant vient du formulaire : il est encodé pour ne former qu'un seul
+     * segment du chemin et ne jamais en changer la structure. Un identifiant qui ne
+     * peut pas être envoyé (vide, trop long, ou réduit à un segment « . » ou « .. »)
+     * n'est pas transmis à l'API et donne un résultat négatif.
+     *
      * @return array<mixed>
      */
     public function validation(string $challengeId): array
     {
-        $response = $this->request('GET', "challenge/{$challengeId}/validation");
+        $segment = $this->toPathSegment($challengeId);
+        if (null === $segment) {
+            return ['result' => false];
+        }
+
+        $response = $this->request('GET', "challenge/{$segment}/validation");
 
         return $response->toArray(false);
+    }
+
+    /**
+     * Encode un identifiant de challenge en un segment de chemin unique, ou null
+     * s'il ne peut pas être envoyé.
+     */
+    private function toPathSegment(string $challengeId): ?string
+    {
+        if ('' === $challengeId || \strlen($challengeId) > self::CHALLENGE_ID_MAX_LENGTH) {
+            return null;
+        }
+
+        $segment = rawurlencode($challengeId);
+
+        // rawurlencode laisse le point intact : « . » et « .. » resteraient des
+        // segments de point, que le client HTTP résout avant d'envoyer la requête.
+        if (\in_array($segment, ['.', '..'], true)) {
+            return null;
+        }
+
+        return $segment;
     }
 
     /**
