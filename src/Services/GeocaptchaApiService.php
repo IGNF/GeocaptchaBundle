@@ -2,7 +2,10 @@
 
 namespace Ignf\GeocaptchaBundle\Services;
 
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
@@ -17,6 +20,7 @@ class GeocaptchaApiService
     public const CHALLENGE_ID_MAX_LENGTH = 4096;
 
     private HttpClientInterface $apiClient;
+    private LoggerInterface $logger;
 
     private string $appId;
     private string $apiKey;
@@ -24,9 +28,11 @@ class GeocaptchaApiService
     public function __construct(
         HttpClientInterface $httpClient,
         ParameterBagInterface $parameters,
+        ?LoggerInterface $logger = null,
     ) {
         $this->appId = $parameters->get('geocaptcha.appId');
         $this->apiKey = $parameters->get('geocaptcha.apiKey');
+        $this->logger = $logger ?? new NullLogger();
 
         $this->apiClient = $httpClient->withOptions([
             'base_uri' => $parameters->get('geocaptcha.apiBaseUrl').'/',
@@ -44,18 +50,44 @@ class GeocaptchaApiService
      * peut pas être envoyé (vide, trop long, ou réduit à un segment « . » ou « .. »)
      * n'est pas transmis à l'API et donne un résultat négatif.
      *
+     * Les exceptions du client HTTP (transport, réponse non JSON) sont journalisées
+     * puis relancées telles quelles : c'est à l'appelant de décider de la tolérance.
+     *
      * @return array<mixed>
      */
     public function validation(string $challengeId): array
     {
         $segment = $this->toPathSegment($challengeId);
         if (null === $segment) {
+            $this->logger->warning('Geocaptcha validation skipped: the challengeId cannot be sent as a URL path segment.', [
+                'length' => \strlen($challengeId),
+            ]);
+
             return ['result' => false];
         }
 
-        $response = $this->request('GET', "challenge/{$segment}/validation");
+        try {
+            $response = $this->request('GET', "challenge/{$segment}/validation");
+            $statusCode = $response->getStatusCode();
+            $result = $response->toArray(false);
+        } catch (ExceptionInterface $e) {
+            // Le message des exceptions du client HTTP contient l'URL appelée, donc
+            // le jeton : il est masqué avant d'être journalisé, et l'objet exception
+            // n'est pas transmis au contexte pour la même raison.
+            $this->logger->error('Geocaptcha validation failed: {class}: {message}', [
+                'class' => $e::class,
+                'message' => str_replace($segment, '[challengeId]', $e->getMessage()),
+            ]);
 
-        return $response->toArray(false);
+            throw $e;
+        }
+
+        $this->logger->info('Geocaptcha validation: HTTP {status}, result {result}', [
+            'status' => $statusCode,
+            'result' => var_export($result['result'] ?? null, true),
+        ]);
+
+        return $result;
     }
 
     /**
