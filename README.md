@@ -108,6 +108,15 @@ class FormController extends AbstractController
 {% endblock %}
 ```
 
+## Journalisation
+
+Le service `GeocaptchaApiService` écrit dans le canal Monolog `geocaptcha` :
+
+-   un message `info` à chaque validation, avec le code HTTP de l'API et la valeur de `result` ;
+-   un message `error` quand l'API est injoignable ou renvoie une réponse non JSON, avant de relancer l'exception.
+
+Ni le jeton du challenge ni la clé d'API n'apparaissent dans les journaux.
+
 ## Fonctionnalités
 
 | description                                                                                                     | statut  |
