@@ -255,7 +255,7 @@ Voici un résumé des termes de la licence :
 - **Distribution** : Vous pouvez redistribuer ce projet, modifié ou non, à condition d'inclure une copie de la licence MIT.
 - **Limite de responsabilité** : Le projet est fourni "tel quel", sans garantie d'aucune sorte. Les auteurs ne peuvent être tenus responsables de tout dommage ou problème lié à l'utilisation du projet.
 
-Pour plus de détails, consultez le fichier [LICENSE](./LICENSE).
+Pour plus de détails, consultez le fichier [LICENSE.md](./LICENSE.md).
 
 ## Contact
 

@@ -14,7 +14,7 @@ et le versionnement se base sur [Semantic Versioning](http://semver.org/).
 
 - journalisation des appels de validation à l'API GéoCaptcha : `GeocaptchaApiService` accepte un `Psr\Log\LoggerInterface` optionnel (`NullLogger` à défaut) et est rattaché au canal Monolog `geocaptcha`. Un message `info` est écrit à chaque validation (code HTTP de l'API et valeur de `result`), un message `error` quand l'API est injoignable ou renvoie une réponse non JSON
 - `psr/log` devient une dépendance directe du bundle
-- documentation open source du dépôt : `CHANGELOG.md`, `CODING.md`, `CONTRIBUTING.md`, `CONTRIBUTORS.md`, `DEPENDENCIES.md`, `LICENSE`, et enrichissement du `README.md`
+- documentation open source du dépôt : `CHANGELOG.md`, `CODING.md`, `CONTRIBUTING.md`, `CONTRIBUTORS.md`, `DEPENDENCIES.md`, `LICENSE.md`, et enrichissement du `README.md`
 
 ### Security
 
