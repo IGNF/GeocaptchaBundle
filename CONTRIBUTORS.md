@@ -6,7 +6,7 @@ Nous remercions chaleureusement toutes les personnes qui ont contribué au proje
 
 ## Contributeurs
 
-- Orka Arnest Cruze
+- Orka Arnest CRUZE
     - Rôle : conception et développement du bundle et du projet d'exemple
     - Expertise : développement PHP, Symfony
     - Affiliation : [IGNF](https://www.ign.fr/)
