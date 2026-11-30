@@ -106,7 +106,7 @@ git push origin feature/nom-de-la-fonctionnalite
     - la manière de tester ces changements
     - les issues concernées, le cas échéant
 
-Les messages de commit suivent la convention Angular `<type>(<scope>): <sujet>`, avec les types `build`, `ci`, `feat`, `fix`, `refactor`, `style`, `docs`, `test` et `revert` (par exemple `fix: encode le jeton avant de le placer dans le chemin de l'URL`). Ajoutez une entrée dans la section `[Unreleased]` du [CHANGELOG.md](CHANGELOG.md) pour tout changement visible par les utilisateurs du bundle.
+Les messages de commit suivent la convention Angular `<type>(<scope>): <sujet>`, avec les types `build`, `chore`, `ci`, `feat`, `fix`, `refactor`, `style`, `docs`, `test` et `revert` (par exemple `fix: encode le jeton avant de le placer dans le chemin de l'URL`). Ajoutez une entrée dans la section `[Unreleased]` du [CHANGELOG.md](CHANGELOG.md) pour tout changement visible par les utilisateurs du bundle.
 
 ## Style de code
 
