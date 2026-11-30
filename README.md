@@ -194,7 +194,7 @@ geocaptcha:
 | l'API répond que le défi n'est pas résolu, ou répond par une erreur HTTP avec un corps JSON | formulaire invalide                                            |
 | API injoignable, ou réponse non JSON                                                     | l'exception du client HTTP est journalisée puis **relancée**      |
 
-Le bundle ne gère donc pas de mode dégradé : si l'API GéoCaptcha est indisponible, l'exception remonte à votre application (erreur 500 par défaut). C'est à vous de décider de la tolérance, par exemple en interceptant `Symfony\Contracts\HttpClient\Exception\ExceptionInterface` autour de `isValid()`.
+Le bundle ne gère donc pas de mode dégradé : si l'API GéoCaptcha est indisponible, l'exception remonte à votre application (erreur 500 par défaut). C'est à vous de décider de la tolérance, par exemple en interceptant `Symfony\Contracts\HttpClient\Exception\ExceptionInterface` autour de `$form->handleRequest($request)` : la validation s'exécute à la soumission du formulaire, pas dans `isValid()`. Dans le `catch`, refusez ou acceptez explicitement la soumission, sans vous fier ensuite à `isValid()` : la validation ayant été interrompue, le formulaire ne porte aucune erreur.
 
 ## Journalisation
 
