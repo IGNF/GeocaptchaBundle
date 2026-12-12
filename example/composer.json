@@ -8,21 +8,21 @@
         "ext-iconv": "*",
         "ignf/geocaptcha-bundle": "dev-main",
         "symfony/apache-pack": "^1.0",
-        "symfony/console": "7.1.*",
-        "symfony/dotenv": "7.1.*",
+        "symfony/console": "7.4.*",
+        "symfony/dotenv": "7.4.*",
         "symfony/flex": "^2",
-        "symfony/framework-bundle": "7.1.*",
+        "symfony/framework-bundle": "7.4.*",
         "symfony/runtime": "7.1.*",
-        "symfony/twig-bundle": "7.1.*",
+        "symfony/twig-bundle": "7.4.*",
         "symfony/yaml": "7.1.*",
         "twig/extra-bundle": "^2.12|^3.0",
         "twig/twig": "^2.12|^3.0"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.57",
-        "symfony/stopwatch": "7.1.*",
-        "symfony/web-profiler-bundle": "7.1.*",
-        "symfony/debug-bundle": "7.1.*"
+        "symfony/stopwatch": "7.4.*",
+        "symfony/web-profiler-bundle": "7.4.*",
+        "symfony/debug-bundle": "7.4.*"
     },
     "repositories": [
         {
